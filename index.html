@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<link rel="icon" href="data:,">
+<title>VoxReader — Lector de voz</title>
+<meta name="description" content="Convierte textos largos en voz con síntesis neuronal directamente en tu navegador.">
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#16243a;--ink:#edf3fb;--muted:#91a2b9;--line:#263750;--accent:#7c9cff;--accent2:#9b8cff;--good:#62d6ad;--warn:#f3c778;--bad:#ff8585;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#1c3154 0,transparent 38%),var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(1040px,100%);margin:auto;padding:38px 22px 64px}.top{display:flex;align-items:center;gap:14px;margin-bottom:26px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));font-size:23px;box-shadow:0 8px 25px #7c9cff45}.top h1{font-size:1.55rem;letter-spacing:-.04em;margin:0}.sub{margin:2px 0 0;color:var(--muted);font-size:.94rem}.pill{margin-left:auto;border:1px solid #315b56;color:var(--good);background:#15342f;padding:6px 11px;border-radius:999px;font-size:.78rem;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}.card{background:linear-gradient(160deg,#142138ed,#101a2bed);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}.card h2{font-size:1rem;margin:0 0 14px;letter-spacing:-.01em}.editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.editor-head h2{margin:0}.stats{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+textarea{width:100%;min-height:340px;resize:vertical;border:1px solid var(--line);border-radius:13px;padding:16px;background:#0b1525;color:var(--ink);font:15px/1.8 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;outline:none;transition:border .2s,box-shadow .2s}textarea:focus,select:focus-visible,input:focus-visible,button:focus-visible{border-color:var(--accent);outline:2px solid #7c9cff55;outline-offset:2px}textarea::placeholder{color:#71839d}
+.toolbar,.actions,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.toolbar{margin-top:12px}.spacer{flex:1}.btn,.file{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid var(--line);border-radius:10px;background:#1a2940;color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer;transition:.18s}.btn:hover,.file:hover{background:#243753;border-color:#496181;transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#718fff,#8b7cf2);border:0;color:white;font-weight:700;padding:11px 19px}.btn.primary:hover{filter:brightness(1.1)}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}.file input{display:none}
+.settings{display:grid;gap:17px}.field{display:grid;gap:7px}.field label,.field-title{font-size:.83rem;color:#bdcbe0;font-weight:600}select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b1525;color:var(--ink);font:inherit}.range-line{display:flex;align-items:center;gap:12px}input[type=range]{width:100%;accent-color:var(--accent)}output{min-width:42px;text-align:right;color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}.hint{color:var(--muted);font-size:.78rem;margin:0}.divider{height:1px;background:var(--line);margin:2px 0}.actions{margin-top:16px}.actions .btn{flex:1}.status{margin-top:17px;padding:11px 13px;border-radius:10px;background:#0b1525;color:var(--muted);font-size:.85rem;min-height:44px;display:flex;align-items:center;gap:9px}.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--good);flex:none}#estado.error{color:var(--bad)}#estado.error:before{background:var(--bad)}#estado.aviso{color:var(--warn)}#estado.aviso:before{background:var(--warn)}
+#barra{height:5px;background:#263750;border-radius:9px;overflow:hidden;margin-top:10px}#barra div{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .2s}#ahora{display:none}#ahora.visible{display:block}.now-label{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin:0 0 8px}#frase{font-size:1.08rem;line-height:1.75;margin:0 0 14px;min-height:3.4em;color:#f4f7ff}#pos{width:100%;accent-color:var(--accent)}.position{display:flex;align-items:center;gap:10px;margin-top:9px}.position .btn{padding:7px 10px}#posTxt{margin-left:auto;color:var(--muted);font-size:.8rem}
+.info{display:grid;gap:12px}.info-item{display:flex;gap:11px;align-items:flex-start}.info-icon{width:32px;height:32px;border-radius:10px;background:#243653;display:grid;place-items:center;flex:none}.info-item strong{display:block;font-size:.85rem}.info-item p{margin:2px 0 0;color:var(--muted);font-size:.78rem}.foot{color:#74869f;font-size:.78rem;text-align:center;margin-top:20px}#avisoArchivo{display:none;border-color:#705b31;background:#302817;color:#f5d99d}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.settings{grid-template-columns:repeat(2,minmax(0,1fr))}.settings .divider{grid-column:1/-1}.info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){main{padding:24px 13px 40px}.top{gap:11px}.top h1{font-size:1.25rem}.pill{display:none}.card{padding:15px;border-radius:15px}textarea{min-height:260px}.settings,.info{grid-template-columns:1fr}.actions{display:grid;grid-template-columns:1fr 1fr}.actions .primary{grid-column:1/-1}.editor-head{align-items:flex-start;flex-direction:column}.toolbar .spacer{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top"><div class="logo" aria-hidden="true">♫</div><div><h1>VoxReader</h1><p class="sub">Tu texto, convertido en voz.</p></div><span class="pill">● Procesamiento local</span></header>
+  <div class="card" id="avisoArchivo"><strong>Abre la aplicación desde su dirección web.</strong><br>Para cargar los motores de voz, utiliza GitHub Pages o un servidor local.</div>
+  <div class="layout">
+    <section>
+      <div class="card">
+        <div class="editor-head"><h2>✍️ Texto para convertir</h2><span class="stats" id="contador">0 caracteres</span></div>
+        <textarea id="texto" placeholder="Escribe o pega aquí tu texto. Puedes trabajar con documentos extensos…" aria-label="Texto a leer">Hola, esta es una prueba de lectura en español. Puedes pegar textos extensos y escucharlos frase por frase con una voz neuronal.</textarea>
+        <div class="toolbar"><label class="file">📂 Abrir archivo .txt<input type="file" id="archivo" accept=".txt,text/plain"></label><button class="btn" id="bLimpiar" type="button">⌫ Borrar texto</button><span class="spacer"></span><span class="stats" id="palabras">0 palabras</span></div>
+      </div>
+      <div class="card" id="ahora"><p class="now-label">Reproduciendo ahora</p><p id="frase"></p><input type="range" id="pos" min="0" max="0" value="0" aria-label="Posición en el texto"><div class="position"><button class="btn" id="bAnt" type="button">⏮ Anterior</button><button class="btn" id="bSig" type="button">Siguiente ⏭</button><span id="posTxt"></span></div></div>
+    </section>
+    <aside>
+      <div class="card">
+        <h2>🎙️ Configuración de voz</h2>
+        <div class="settings">
+          <div class="field"><label for="motor">Motor de voz</label><select id="motor"><option value="piper">Neuronal Piper · recomendado</option><option value="sistema">Voces del dispositivo</option></select><p class="hint">Piper permite descargar el audio en WAV. Las voces del dispositivo solo se pueden escuchar.</p></div>
+          <div class="field"><label for="voz">Voz seleccionada</label><select id="voz"></select></div>
+          <div class="divider"></div>
+          <div class="field"><label for="vel">Velocidad de lectura</label><div class="range-line"><input type="range" id="vel" min="0.7" max="1.6" step="0.05" value="1"><output id="velTxt">1.0×</output></div><p class="hint">Ajusta el ritmo sin cambiar la voz.</p></div>
+        </div>
+        <div class="actions"><button class="btn primary" id="bLeer" type="button">▶ &nbsp; Leer texto</button><button class="btn" id="bPausa" type="button" disabled>Ⅱ Pausar</button><button class="btn" id="bParar" type="button" disabled>■ Detener</button><button class="btn" id="bBajar" type="button">⇩ Descargar WAV</button></div>
+        <div class="status" id="estado" role="status" aria-live="polite">Listo para comenzar.</div><div id="barra"><div></div></div>
+      </div>
+      <div class="card info">
+        <div class="info-item"><span class="info-icon">⚡</span><div><strong>Generación local</strong><p>El texto se procesa en tu navegador, no se envía a un servidor.</p></div></div>
+        <div class="info-item"><span class="info-icon">♾️</span><div><strong>Sin cuotas por uso</strong><p>No hay créditos ni pagos por cada lectura. El límite práctico depende de tu equipo y navegador.</p></div></div>
+        <div class="info-item"><span class="info-icon">💾</span><div><strong>Tu texto se conserva</strong><p>Se guarda automáticamente en este navegador.</p></div></div>
+      </div>
+    </aside>
+  </div>
+  <p class="foot">La primera descarga de cada voz puede ocupar entre 60 y 115 MB. Después el modelo puede reutilizarse desde la caché del navegador.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
